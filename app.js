@@ -36,7 +36,7 @@ const clr=b=>$$('.mk,.tag',b).forEach(x=>x.remove());
 const sname=n=>n.length>34?n.replace(/\s*\(.*\)/,'').slice(0,34):n;
 /* מטרה אחת: מחזיר דרך cb אם נמצא בניסיון הראשון */
 function seek(box,fb,h,pt,cb){let tries=0;clr(box);box.onclick=e=>{const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,W=r.width/100,H=r.height/100;const hit=pt[1].some(p=>inside(p,x,y,W,H,1.5));
-  if(hit||tries>=2){box.onclick=null;clr(box);const best=pt[1].slice().sort((a,b)=>d(a)-d(b))[0];function d(p){return Math.hypot((p.length===4?(p[0]+p[2])/2:p[0])-x,(p.length===4?(p[1]+p[3])/2:p[1])-y)}mark(box,hit?best:pt[1][0],sname(pt[0]));fb.innerHTML=`<div class="fb ${hit?'y':'n'}">${hit?'מצוין.':'הנה זה.'} ${T(pt[2]||'')}</div>`;cb(hit&&tries===0,hit);return}
+  if(hit||tries>=2){box.onclick=null;clr(box);const best=pt[1].slice().sort((a,b)=>d(a)-d(b))[0];function d(p){return Math.hypot((p.length===4?(p[0]+p[2])/2:p[0])-x,(p.length===4?(p[1]+p[3])/2:p[1])-y)}if(hit&&best!==pt[1][0])mark(box,best,'','sec');mark(box,pt[1][0],sname(pt[0]));fb.innerHTML=`<div class="fb ${hit?'y':'n'}">${hit?'מצוין.':'הנה זה.'} ${T(pt[2]||'')}</div>`;cb(hit&&tries===0,hit);return}
   tries++;clr(box);mark(box,[x,y,3],'','no');const o=h.pts.find(q=>q!==pt&&q[1].some(p=>inside(p,x,y,W,H)));fb.innerHTML=`<div class="fb n">${o?`זה ${T(o[0])}.`:'לא כאן.'} ${tries===2?'ניסיון אחרון.':'נסו שוב.'}</div>`}}
 function hunt(el,t,h){el.className='hunt';let mode=0,i=0,ok=0,ord=shuf(h.pts);
  el.innerHTML=pic(h)+`<div><p class="sub">${T(h.cap)}</p><div class="seg"><button type="button" aria-pressed="true">לחפש</button><button type="button" aria-pressed="false">ללמוד קודם</button></div><div class="body" style="margin-top:14px"></div></div>`;
